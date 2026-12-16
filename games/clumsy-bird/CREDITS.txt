@@ -1,0 +1,2 @@
+Clumsy Bird - made by Ellison Leao (https://github.com/ellisonleao/clumsy-bird), built with melonJS.
+Licensed under the GNU GPL v3 (see LICENSE.md). The source code is the files in this folder.

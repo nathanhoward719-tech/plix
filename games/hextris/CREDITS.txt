@@ -1,0 +1,3 @@
+Hextris - made by the Hextris team (https://github.com/Hextris/hextris).
+Licensed under the GNU GPL v3 (see LICENSE.md). The source code is the files in this folder.
+Changes: removed the ad and analytics scripts.
