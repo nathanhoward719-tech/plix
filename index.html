@@ -1256,10 +1256,10 @@
       syncPlayerFav();
 
       loader.classList.remove("hidden");
-      gameFrame.src = gameUrl(game);
-
       playerOverlay.classList.add("active");
       playerOverlay.setAttribute("aria-hidden", "false");
+      gameFrame.src = "about:blank";
+      requestAnimationFrame(() => setTimeout(() => { gameFrame.src = gameUrl(game); }, 350));
       document.body.classList.add("player-open");
       document.title = game.title + " — Plix";
       pushRecent(game);
