@@ -935,7 +935,6 @@
 
   <script>
     const DEFAULT_GAMES = [
-      const GAMES = [
   { title: "Angry Birds", url: "games/angry_birds/angry-birds.html", genre: "Arcade", cat: "Arcade", icon: "🐦" },
   { title: "Baldi's Basics Classic Remastered", url: "games/baldi_s_basics_classic_remastered/baldi_s_basics_classic_remastered.html", genre: "Horror", cat: "Horror", icon: "📏" },
   { title: "Baldi's Basics Plus", url: "games/genizy web-port main baldi-plus/index.html", genre: "Horror", cat: "Horror", icon: "🏫" },
@@ -959,15 +958,15 @@
   { title: "Stickman Hook", url: "games/stickman_hook/stickman_hook.html", genre: "Arcade", cat: "Arcade", icon: "🪝" },
   { title: "Tetris", url: "games/tetris/tetris.html", genre: "Puzzle", cat: "Puzzle", icon: "🧩" },
   { title: "Wordle", url: "games/wordle/wordle.html", genre: "Puzzle", cat: "Puzzle", icon: "🔤" }
-];
-
     ];
 
     const CATEGORY_HUE = {
       Puzzle: 172, Arcade: 22, Action: 4, Horror: 280, Rhythm: 330,
-      Sandbox: 42, Simulation: 140, Story: 350
+      Sandbox: 42, Simulation: 140, Story: 350,
+      Platformer: 200, Strategy: 100, Endless: 300
     };
-    const KNOWN_GLYPHS = Object.keys(CATEGORY_HUE);
+    const KNOWN_GLYPHS = Object.keys(CATEGORY_HUE).filter((k) => document.getElementById("c-" + k));
+    DEFAULT_GAMES.forEach((g) => { g.category = g.category || g.cat || g.genre; });
     const STORE = { fav: "plix:favorites", recent: "plix:recent" };
 
     let catalog = DEFAULT_GAMES.slice();
@@ -1003,7 +1002,8 @@
     }
     function markFor(game) {
       if (game.mark) return game.mark;
-      return game.title.split(/\s+/).map((w) => w[0]).join("").slice(0, 4).toUpperCase();
+      const w = game.title.replace(/[^\w\s]/g, "").split(/\s+/).filter(Boolean);
+      return (w.length > 1 ? w.map((x) => x[0]).join("").slice(0, 3) : w[0].slice(0, 2)).toUpperCase();
     }
     function hueFor(game) {
       const base = CATEGORY_HUE[game.category] ?? (hash(game.category || "x") % 360);
