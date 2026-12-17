@@ -935,26 +935,32 @@
 
   <script>
     const DEFAULT_GAMES = [
-      { title: "Doki Doki Literature Club", mark: "DDLC", url: "./games/doki-doki/cldokidokiliteratureclub.html", category: "Story", description: "Join the school literature club, write poems, and watch things get strange." },
-      { title: "Hextris", mark: "HEX", url: "./games/hextris/index.html", category: "Puzzle", description: "Spin a hexagon to stack falling colored blocks into matches before it overflows." },
-      { title: "Clumsy Bird", mark: "FLAP", url: "./games/clumsy-bird/index.html", category: "Arcade", description: "Tap to flap through tight gaps between pipes. One hit and it's over." },
-      { title: "Angry Birds", mark: "BIRDS", url: "./games/angry_birds/angry-birds.html", category: "Puzzle", description: "Fling birds from a slingshot to knock down pig fortresses." },
-      { title: "Baldi's Basics Classic Remastered", mark: "BALDI", url: "./games/baldi_s_basics_classic_remastered/baldi_s_basics_classic_remastered.html", category: "Horror", description: "Collect seven notebooks while a ruler-wielding teacher hunts you down the halls." },
-      { title: "Baldi's Basics Plus", mark: "BB+", url: "./games/genizy web-port main baldi-plus/index.html", category: "Horror", description: "Randomized schools, new items, and new characters in the expanded Baldi run." },
-      { title: "BitLife", mark: "LIFE", url: "./games/bitlife/bitlife.html", category: "Simulation", description: "Live an entire life one year at a time — every choice sticks." },
-      { title: "Cuphead", mark: "CUP", url: "./games/cuphead/cuphead.html", category: "Action", description: "Run-and-gun boss fights wrapped in 1930s cartoon style." },
-      { title: "Cut the Rope", mark: "ROPE", url: "./games/cuttherope/cut_the_rope.html", category: "Puzzle", description: "Snip ropes in the right order to swing candy into Om Nom's mouth." },
-      { title: "Five Nights at Freddy's", mark: "FNAF", url: "./games/five_nights_at_freddys/five_nights_at_freddy_s.html", category: "Horror", description: "Watch the cameras, save your power, and survive the night shift until 6 AM." },
-      { title: "Friday Night Funkin'", mark: "FNF", url: "./games/friday_night_funkin/friday_night_funkin.html", category: "Rhythm", description: "Hit the arrows on beat to win rap battles against a growing cast of rivals." },
-      { title: "Fruit Ninja", mark: "SLICE", url: "./games/fruit_ninja/fruit_ninja.html", category: "Arcade", description: "Swipe to slice flying fruit, chain combos, and never touch a bomb." },
-      { title: "Kirby: Squeak Squad", mark: "KIRBY", url: "./games/kirby/kirby_squeak_squad.html", category: "Action", description: "Inhale enemies, copy their powers, and chase down a stolen cake." },
-      { title: "Melon Playground", mark: "MELON", url: "./games/mellon/melon_playground.html", category: "Sandbox", description: "Spawn ragdolls, props, and weapons into a physics sandbox and see what breaks." },
-      { title: "Sandboxels", mark: "SAND", url: "./games/sandboxels-main/sandboxels.html", category: "Sandbox", description: "Falling-sand simulator with hundreds of elements that burn, melt, and react." },
-      { title: "Slope 2", mark: "SLOPE", url: "./games/slope/slope_2.html", category: "Arcade", description: "Steer a ball down an endless neon course that keeps getting faster." },
-      { title: "Stickman Duel", mark: "DUEL", url: "./games/stickman_duel/stickman_duel.html", category: "Action", description: "Floppy physics fights between two stickmen — grab a weapon and knock them out." },
-      { title: "Stickman Hook", mark: "HOOK", url: "./games/stickman_hook/stickman_hook.html", category: "Arcade", description: "Swing from hook to hook like a spider and build momentum to the finish." },
-      { title: "Tetris", mark: "TET", url: "./games/tetris/tetris.html", category: "Puzzle", description: "Rotate and drop falling blocks to clear lines as the speed climbs." },
-      { title: "Wordle", mark: "WORD", url: "./games/wordle/wordle.html", category: "Puzzle", description: "Guess the five-letter word in six tries using color clues." }
+      const GAMES = [
+  { title: "Angry Birds", url: "games/angry_birds/angry-birds.html", genre: "Arcade", cat: "Arcade", icon: "🐦" },
+  { title: "Baldi's Basics Classic Remastered", url: "games/baldi_s_basics_classic_remastered/baldi_s_basics_classic_remastered.html", genre: "Horror", cat: "Horror", icon: "📏" },
+  { title: "Baldi's Basics Plus", url: "games/genizy web-port main baldi-plus/index.html", genre: "Horror", cat: "Horror", icon: "🏫" },
+  { title: "BitLife", url: "games/bitlife/bitlife.html", genre: "Simulation", cat: "Simulation", icon: "🧬" },
+  { title: "Clumsy Bird", url: "games/clumsy-bird/index.html", genre: "Arcade", cat: "Arcade", icon: "🐤" },
+  { title: "Cuphead", url: "games/cuphead/cuphead.html", genre: "Action", cat: "Action", icon: "☕" },
+  { title: "Cut the Rope", url: "games/cuttherope/cut_the_rope.html", genre: "Puzzle", cat: "Puzzle", icon: "🍬" },
+  { title: "Doki Doki Literature Club!", url: "games/doki-doki/cldokidokiliteratureclub.html", genre: "Story", cat: "Story", icon: "📖" },
+  { title: "Five Nights at Freddy's", url: "games/five_nights_at_freddys/five_nights_at_freddy_s.html", genre: "Horror", cat: "Horror", icon: "🐻" },
+  { title: "Friday Night Funkin'", url: "games/friday_night_funkin/friday_night_funkin.html", genre: "Rhythm", cat: "Rhythm", icon: "🎤" },
+  { title: "Fruit Ninja", url: "games/fruit_ninja/fruit_ninja.html", genre: "Arcade", cat: "Arcade", icon: "🍉" },
+  { title: "Gang Beasts", url: "games/GangBeast-WebPort-main/GangBeast-WebPort-main/index.html", genre: "Action", cat: "Action", icon: "🥊" },
+  { title: "Geometry Dash", url: "games/web-dashers.github.io-main/web-dashers.github.io-main/index.html", genre: "Platformer", cat: "Platformer", icon: "🟨" },
+  { title: "Hextris", url: "games/hextris/index.html", genre: "Puzzle", cat: "Puzzle", icon: "⬡" },
+  { title: "Kirby: Squeak Squad", url: "games/kirby/kirby_squeak_squad.html", genre: "Platformer", cat: "Platformer", icon: "⭐" },
+  { title: "Melon Playground", url: "games/mellon/melon_playground.html", genre: "Sandbox", cat: "Sandbox", icon: "🍈" },
+  { title: "Plague Inc: Evolved", url: "games/PlagueIncEvolved-main/PlagueIncEvolved-main/index.html", genre: "Strategy", cat: "Strategy", icon: "☣️" },
+  { title: "Sandboxels", url: "games/sandboxels-main/sandboxels.html", genre: "Sandbox", cat: "Sandbox", icon: "⏳" },
+  { title: "Slope 2", url: "games/slope/slope_2.html", genre: "Endless", cat: "Endless", icon: "🟢" },
+  { title: "Stickman Duel", url: "games/stickman_duel/stickman_duel.html", genre: "Action", cat: "Action", icon: "⚔️" },
+  { title: "Stickman Hook", url: "games/stickman_hook/stickman_hook.html", genre: "Arcade", cat: "Arcade", icon: "🪝" },
+  { title: "Tetris", url: "games/tetris/tetris.html", genre: "Puzzle", cat: "Puzzle", icon: "🧩" },
+  { title: "Wordle", url: "games/wordle/wordle.html", genre: "Puzzle", cat: "Puzzle", icon: "🔤" }
+];
+
     ];
 
     const CATEGORY_HUE = {
